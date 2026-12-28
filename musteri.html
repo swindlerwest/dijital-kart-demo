@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#05262F">
+<title>Müşteri ekranı | Fİ-UP dijital kart demosu</title>
+<meta name="description" content="Müşterinin telefonunda dijital kart böyle görünür.">
+<link rel="icon" href="ikon.png"><link rel="apple-touch-icon" href="ikon.png">
+<link rel="stylesheet" href="ortak.css?v=2">
+<style>.app{height:100dvh;position:relative;background:var(--petrol)}
+.ph{width:100%;height:100%;margin:0;border-radius:0;padding:0;box-shadow:none;background:var(--sis)}
+.ek{border-radius:0;height:100%}.ada{display:none}
+.anl{display:none}
+.cer{position:absolute;inset:0}
+.v{padding-bottom:0}
+.kart{top:auto;transition:transform .55s cubic-bezier(.2,.9,.25,1)}
+.cz .vb{top:calc(var(--u)*22);font-size:calc(var(--u)*28)}
+.dg{position:absolute;left:calc(var(--u)*11);right:calc(var(--u)*11);height:calc(var(--u)*190);border-radius:calc(var(--u)*19);padding:calc(var(--u)*13) calc(var(--u)*15);font-size:calc(var(--u)*16);font-weight:700;color:#fff;transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .4s;display:flex;justify-content:space-between}
+.dg:nth-of-type(2){top:calc(var(--u)*74);background:#46606A}.dg:nth-of-type(3){top:calc(var(--u)*122);background:#0E92A7}
+.dg small{font-size:calc(var(--u)*12);font-weight:500;opacity:.85}
+.kt{position:absolute;inset:0;border:0;background:none;display:block;width:100%;z-index:3}
+.cz .kart{top:calc(var(--u)*170)}
+.cz.acik .kart{transform:translateY(calc(var(--u)*-114))}
+.cz.acik .dg{transform:translateY(calc(var(--u)*560));opacity:0}
+.cz.acik .vb{opacity:0}.cz .vb{transition:opacity .3s}
+.cz.yeni .kart{animation:gel .8s cubic-bezier(.2,.9,.25,1)}
+@keyframes gel{from{transform:translateY(calc(var(--u)*520))}}
+.gr{position:absolute;left:calc(var(--u)*11);top:calc(var(--u)*14);height:calc(var(--u)*34);padding:0 calc(var(--u)*14);border-radius:calc(var(--u)*17);background:#fff;font-size:calc(var(--u)*14);font-weight:700;opacity:0;visibility:hidden;transition:opacity .3s;z-index:4}
+.cz.acik .gr{opacity:1;visibility:visible}
+.bz{position:absolute;left:calc(var(--u)*20);right:calc(var(--u)*20);font-size:calc(var(--u)*13);line-height:1.35;opacity:0;transition:opacity .3s}
+.cz.acik .bz{opacity:1;transition-delay:.25s}
+.katil{padding-top:calc(var(--u)*46);z-index:6}.katil .on{width:calc(var(--u)*200);margin:calc(var(--u)*22) auto calc(var(--u)*20);border-radius:calc(var(--u)*19);overflow:hidden;background:var(--k);color:var(--kt);text-align:left;box-shadow:0 calc(var(--u)*14) calc(var(--u)*34) rgba(5,38,47,.28);transform:rotate(-3deg)}
+.katil h2{font-size:calc(var(--u)*29)}.katil p{font-size:calc(var(--u)*14)}
+.katil .on .kb b{font-size:calc(var(--u)*15)}.katil .on .sq{height:calc(var(--u)*74);background:var(--ks);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*9);color:var(--kd)}.sq svg{width:calc(var(--u)*30);height:calc(var(--u)*30)}
+.katil .on .al2{padding:calc(var(--u)*10) calc(var(--u)*14) calc(var(--u)*13);font-size:calc(var(--u)*13);font-weight:600}
+.katil button{font-size:calc(var(--u)*17);padding:calc(var(--u)*14) calc(var(--u)*34);border-radius:calc(var(--u)*28);margin-top:calc(var(--u)*4)}
+.kilit time{margin-top:calc(var(--u)*40)}
+.alt{position:absolute;left:0;right:0;bottom:0;z-index:8;background:var(--petrol);color:var(--nane);padding:9px 12px calc(9px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}
+.alt p{font-size:13px;text-align:center;margin-bottom:7px;color:#d5ebe6}
+.dn{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.dn button{min-height:50px;border-radius:15px;background:var(--petrol2);font-weight:700;font-size:14px;line-height:1.1;padding:4px 6px}
+.dn .bir{background:var(--mercan);color:#200800}
+.dn button[disabled]{opacity:.5}
+.duyuru{top:auto;bottom:calc(116px + env(safe-area-inset-bottom));width:max-content}
+.robot{display:none}
+@media(min-width:900px){
+ .app{display:grid;grid-template-columns:minmax(340px,1fr) auto minmax(260px,1fr);column-gap:56px;align-items:center;max-width:1280px;margin:auto;padding:24px 32px;overflow:clip}
+ .cer{position:relative;width:calc(var(--u)*300);height:calc(var(--u)*620)}
+ .ph{width:calc(var(--u)*300);height:calc(var(--u)*620);border-radius:calc(var(--u)*48);padding:calc(var(--u)*9);background:#020c0f;box-shadow:0 0 0 1.5px #1c4d59,0 30px 60px rgba(0,0,0,.35)}
+ .ek{border-radius:calc(var(--u)*40)}.ada{display:block}
+ .cz .vb{top:calc(var(--u)*40)}.dg:nth-of-type(2){top:calc(var(--u)*86)}.dg:nth-of-type(3){top:calc(var(--u)*134)}.cz .kart{top:calc(var(--u)*182)}.cz.acik .kart{transform:translateY(calc(var(--u)*-98))}.gr{top:calc(var(--u)*42)}
+ .anl{display:block;color:#fff}.anl img{height:54px;width:auto;display:block;margin-bottom:34px}
+ .anl h1{font-size:46px;line-height:1.02;letter-spacing:-.035em;font-weight:800;color:var(--nane);text-wrap:balance}
+ .anl p{font-size:18px;line-height:1.45;margin:16px 0 26px;max-width:36ch}
+ .anl .hb{display:inline-flex}
+ .alt{position:static;grid-column:1;padding:0;background:none;margin-top:26px}.alt p{text-align:left;font-size:15px;margin-bottom:10px}.dn button{min-height:58px;font-size:15.5px}
+ .solk{display:flex;flex-direction:column}
+ .robot{display:block;width:330px;height:auto;align-self:end;margin-bottom:-60px;margin-left:-40px}
+}
+@media(max-width:899px){.solk{display:contents}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="solk"><div class="anl"><a href="./" id="ev"><img src="fiup-logo.webp" alt="Fİ-UP Branding, demoya dön" width="632" height="304"></a><h1>Müşterin telefonunda bunu görür</h1><p>Karekodu okutur, kart Cüzdan’a eklenir. Uygulama indirmez, üye olmaz.</p><a class="hb" id="don">Dükkân tarafına dön</a></div>
+<div class="alt" id="alt" hidden><p>Bu bir demo, kart gerçek cüzdana eklenmez.</p><div class="dn"><button class="bir" id="dal">Damga al</button><button id="dbi">Bildirim gelsin</button><button id="dya">Dükkâna yaklaş</button></div></div></div>
+<main class="cer" id="cer"><div class="ph" id="ph"><div class="ek"><div class="ada"></div>
+  <section class="v kilit" id="v-kilit"><time>Cumartesi</time><div class="st">14:20</div><div class="bl" id="bl"></div></section>
+  <section class="v cz kapali" id="v-kart" style="background:var(--sis)"><div class="vb">Cüzdan</div><div class="dg"><span>Banka kartım</span><small>örnek</small></div><div class="dg"><span>Ulaşım kartım</span><small>örnek</small></div><div class="kart"><div class="kb"><div class="lg" data-lg></div><b data-ad></b></div><div class="dm" id="dm"></div>
+   <div class="ka"><div><span>Damga</span><strong id="say"></strong></div><div><span>Hediye</span><strong data-hd></strong></div></div>
+   <div class="qr" data-qr></div></div><button class="gr" id="geri">Tüm kartlar</button><p class="bz" id="bz"></p></section>
+  <section class="v katil" id="v-katil"><h2><span data-ad></span> kartın hazır</h2><div class="on"><div class="kb"><div class="lg" data-lg></div><b data-ad></b></div><div class="sq" id="sq"></div><div class="al2" id="al2"></div></div><p>Uygulama indirmene gerek yok.</p><button id="ekle">Cüzdana ekle</button></section>
+</div></div></main>
+<img class="robot" src="fiup-robot.webp" alt="" width="564" height="735">
+</div>
+<div class="duyuru" id="duyuru" role="status" hidden></div>
+<script src="qrcode.js"></script><script src="ortak.js?v=2"></script>
+<script>
+S.damga=0;logoAl();
+const cz=$('#v-kart'),V=['kilit','kart','katil'];
+function goster(v){V.forEach(x=>$('#v-'+x).classList.toggle('kapali',x!==v&&x!=='kilit'))}
+function ac(b){cz.classList.toggle('acik',b);cz.classList.remove('yeni')}
+const kartaGit=()=>{goster('kart');ac(true)};
+function yaz(){const t=S.damga>=C.hedef;$('#dal').textContent=t?'Hediyeni al':'Damga al';$('#bz').textContent=t?`Tebrikler, ${C.hediye} kazandın. Karekodu kasada göster.`:`Kasada karekodu göster, damgan işlensin. ${C.hediye} için ${C.hedef-S.damga} damga kaldı.`}
+renk();$$('[data-ad]').forEach(e=>e.textContent=C.ad);$$('[data-hd]').forEach(e=>e.textContent=C.hediye);logoKoy();damgalar();yaz();
+qrKoy($('.kart .qr'),kok()+'musteri.html');
+$('#sq').innerHTML=IK[C.ikon][1].repeat(4);$('#al2').textContent=`${C.hedef} damgaya ${C.hediye} hediye`;
+$('#ev').href=$('#don').href=link();
+$('#ekle').onclick=()=>{ac(false);cz.classList.add('yeni');goster('kart');$('#alt').hidden=false;boy();duyur('Kartın Cüzdan’a eklendi.')};
+$('.kart').onclick=()=>ac(true);$('.kart').tabIndex=0;$('.kart').setAttribute('role','button');$('.kart').setAttribute('aria-label','Kartı aç');$('.kart').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ac(true)}};
+$('#geri').onclick=()=>ac(false);
+$('#dal').onclick=()=>{if(S.mesgul)return;kartaGit();if(S.damga>=C.hedef){S.damga=0;damgalar(1);yaz();duyur('Hediyen verildi, kartın baştan başladı.');return}
+ S.mesgul=true;$('#dal').disabled=true;setTimeout(()=>cz.classList.add('okut'),350);setTimeout(()=>{cz.classList.remove('okut');S.damga++;damgalar(1);yaz();navigator.vibrate?.(40);S.mesgul=false;$('#dal').disabled=false;if(S.damga>=C.hedef)duyur(`${C.hediye} kazandın!`)},1080)};
+let mi=0;function kilitle(m){goster('kilit');$('#bl').innerHTML='';setTimeout(()=>{bildir(m);navigator.vibrate?.(60)},450)}
+$('#dbi').onclick=()=>kilitle(IK[C.ikon][3][mi++%3]);$('#dya').onclick=()=>kilitle('Yakınımızdasın. Uğramayı unutma!');
+function boy(){const g=innerWidth>=900,alt=$('#alt').hidden?0:$('#alt').offsetHeight;const u=g?Math.min(1.2,(innerHeight-56)/620):Math.min(innerWidth/300,(innerHeight-alt)/(alt?492:430),1.55);document.documentElement.style.setProperty('--u',u+'px');$('#ph').style.setProperty('--u',u+'px');$('#bz').style.top=(g?84:56)*u+$('.kart').offsetHeight+10*u+'px'}
+addEventListener('resize',boy);boy();
+
+</script>
+</body></html>
