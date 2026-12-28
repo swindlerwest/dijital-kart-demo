@@ -82,7 +82,7 @@ a.bg{text-decoration:none}
  .app{grid-template:auto minmax(0,1fr)/minmax(280px,400px) minmax(300px,1fr) minmax(280px,400px);max-width:1360px;margin:auto;padding:0 28px 24px;column-gap:20px}
  header{padding:18px 0 14px}header img{height:52px}
  .ray{display:none}.dok{display:contents}
- .sol,.sag{grid-row:2;background:var(--sut);border-radius:28px;padding:22px 24px;overflow:auto;align-self:center;max-height:100%}
+ .sol,.sag{grid-row:2;background:var(--sut);border-radius:28px;padding:22px 24px;overflow:auto;scrollbar-width:thin;scrollbar-color:#9fb6b5 transparent;align-self:center;max-height:100%}
  .sol{grid-column:1}.sag{grid-column:3}
  .kol [data-p]+[data-p]{border-top:1.5px solid #d3dfdc;margin-top:18px;padding-top:18px}
  .kol h2{font-size:23px;line-height:1.1;font-weight:800;letter-spacing:-.03em;margin-bottom:12px}
@@ -123,14 +123,14 @@ a.bg{text-decoration:none}
   <label class="tt" id="tt" hidden>Hesap tutarı (TL)<input type="text" inputmode="numeric" id="tutar" value="250" maxlength="6"></label><div class="ks"><div class="sg" role="group" aria-label="Şube"><button data-sb="Merkez" aria-pressed="true">Merkez</button><button data-sb="2. şube" aria-pressed="false">2. şube</button></div>
   <button class="bg" id="okut">Kartı okut, damga ver</button></div>
   <p class="not" id="kasanot"></p></div>
- <div data-p="bildirim"><h2>Müşterilerine yaz</h2>
-  <div class="al"><input type="text" id="msj" maxlength="80" aria-label="Bildirim metni"><button class="bg" id="gonder">Gönder</button></div>
-  <div class="sr" id="hazir"></div></div>
  <div data-p="yakin"><h2>Müşteri dükkâna yaklaşınca</h2>
   <div class="hk"><div id="harita" aria-label="Dükkân ve müşteri haritası"></div><output class="hm" id="hm"></output></div>
   <form class="al" id="adrf"><input type="text" id="adres" maxlength="80" aria-label="Dükkânın adresi" placeholder="Semt, cadde, no" enterkeyhint="search"><button class="yk">Bul</button></form>
   <div class="uc"><button class="cp" id="bur" type="button">Şu an dükkândayım</button><button class="cp" id="sube" type="button">Şube ekle</button><button class="bg" id="yuru" type="button">Müşteriyi yürüt</button></div>
   <p class="not kv">Konumu sen görmezsin. Kartı müşterinin iPhone’u gösterir.</p></div>
+ <div data-p="bildirim"><h2>Müşterilerine yaz</h2>
+  <div class="al"><input type="text" id="msj" maxlength="80" aria-label="Bildirim metni"><button class="bg" id="gonder">Gönder</button></div>
+  <div class="sr" id="hazir"></div></div>
  <div data-p="oto"><h2>Kendiliğinden giden mesajlar</h2><div class="ot"><button class="an" role="switch" aria-checked="true" data-oto="dogum"><i></i><span>Doğum günü hediyesi</span></button><button class="dn1" data-dene="dogum">Dene</button></div><div class="ot"><button class="an" role="switch" aria-checked="true" data-oto="ozledik"><i></i><span>30 gün gelmeyene yaz</span></button><button class="dn1" data-dene="ozledik">Dene</button></div></div>
  <div data-p="davet"><h2>Arkadaşını getir</h2><button class="bg" id="davet">Arkadaşı kartını aldı</button><p class="not" id="davetnot"></p></div>
 </div></section>
