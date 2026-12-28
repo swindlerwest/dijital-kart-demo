@@ -8,16 +8,16 @@
 <title>Dijital kart demosu | Fİ-UP</title>
 <meta name="description" content="Dükkânının adını yaz, kartını gör, damga ver, bildirim gönder. Fİ-UP dijital kart demosu.">
 <link rel="icon" href="ikon.png"><link rel="apple-touch-icon" href="ikon.png">
-<link rel="stylesheet" href="ortak.css?v=2">
+<link rel="stylesheet" href="ortak.css?v=3">
 <style>
 .app{height:100dvh;display:grid;grid-template:auto minmax(0,1fr) calc(126px + env(safe-area-inset-bottom))/minmax(66px,1fr) auto minmax(66px,1fr);position:relative}
 header{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:max(8px,env(safe-area-inset-top)) 14px 6px}
 header img{height:36px;width:auto;margin-right:auto;display:block}
 .gz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sahne{grid-row:2;grid-column:2;display:flex;justify-content:center;align-items:center;min-height:0}
-.ray{grid-row:2;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:10px;padding-top:min(44px,5vh)}
+.ray{grid-row:2;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:8px;padding-top:min(20px,2.5vh)}
 .sl{grid-column:1}.sg2{grid-column:3}
-.ray button{width:62px;min-height:68px;border-radius:20px;display:grid;justify-items:center;align-content:center;gap:5px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--nane);background:var(--petrol2)}
+.ray button{width:62px;min-height:63px;border-radius:18px;display:grid;justify-items:center;align-content:center;gap:5px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--nane);background:var(--petrol2)}
 .ray svg{width:27px;height:27px}
 .ray [aria-pressed=true]{background:var(--nane);color:var(--petrol)}
 .dok{position:absolute;left:0;right:0;bottom:0;z-index:5;background:var(--sut);border-radius:24px 24px 0 0;padding:12px 16px calc(10px + env(safe-area-inset-bottom));min-height:calc(126px + env(safe-area-inset-bottom));max-height:62dvh;overflow:auto}
@@ -58,6 +58,13 @@ input[type=range]{width:100%;height:44px;accent-color:var(--mercan);display:bloc
 .ks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px}.ks .sg{margin:0}.ks .sg button{font-size:14px}.ks .bg{font-size:16px;line-height:1.1}
 #gonder{width:auto;min-height:48px;border-radius:14px;font-size:16px}
 a.bg{text-decoration:none}
+.tp{margin-bottom:9px}.tp button{min-height:40px}
+.tt{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;font-size:15px;margin-bottom:8px}.tt input{width:120px!important;text-align:right}
+.ot{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;min-height:50px}
+.an{display:flex;align-items:center;gap:11px;font-weight:700;font-size:15.5px;text-align:left;min-height:46px}
+.an i{flex:none;width:50px;height:30px;border-radius:15px;background:#8fa5a8;position:relative;transition:background .2s}.an i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.an[aria-checked=true] i{background:var(--petrol)}.an[aria-checked=true] i::after{transform:translateX(20px)}
+.dn1{min-height:44px;padding:0 20px;border-radius:14px;background:var(--mercan);color:#200800;font-weight:800;font-size:15px}.dn1[disabled]{background:var(--sis);color:#5c7479}
 @media(max-width:899px){.dok h2,.hrt{display:none}.not{margin-top:7px;font-size:13.5px;line-height:1.3}.uz{margin-top:2px}.bg{min-height:52px}.lst{max-height:120px}.mb{text-align:center}.ik{display:none}[data-p]{display:none}[data-p].acik{display:block}.sr{margin-top:6px}}
 @media(max-width:374px){header{gap:6px}header img{height:32px}.hb{padding:0 11px;font-size:13.5px}.ray button{width:58px}}
 @media(min-width:900px){
@@ -72,7 +79,7 @@ a.bg{text-decoration:none}
  .hrt{height:auto;aspect-ratio:400/96}.lst{max-height:112px}.cp{white-space:normal;text-align:left}
  .sayi b{font-size:28px}.hd{flex:1 1 90px!important;width:90px!important}
 }
-@media(min-width:900px) and (max-height:820px){.sol,.sag{padding:16px 20px}.kol [data-p]+[data-p]{margin-top:12px;padding-top:12px}.kol h2{font-size:20px;margin-bottom:8px}.lst{max-height:76px}.sag .not,.mb{display:none}#hazir .cp:nth-child(3){display:none}}
+@media(min-width:900px) and (max-height:820px){.sol,.sag{padding:16px 20px}.kol [data-p]+[data-p]{margin-top:12px;padding-top:12px}.kol h2{font-size:20px;margin-bottom:8px}.lst{max-height:76px}.sag .not,.mb{display:none}#hazir .cp:nth-child(n+2),.kol .hrt{display:none}.ot{min-height:46px}}
 </style>
 </head>
 <body>
@@ -89,20 +96,20 @@ a.bg{text-decoration:none}
 <nav class="ray sg2" id="ray2" aria-label="Müşteri tarafı"></nav>
 <section class="dok" id="dok">
 <div class="kol sol">
- <div data-p="tasarla"><h2>Dükkânının kartını yap</h2>
+ <div data-p="tasarla"><h2>Dükkânının kartını yap</h2><div class="sg tp" role="group" aria-label="Kart türü"><button data-tip="damga">Damga</button><button data-tip="puan">Puan</button><button data-tip="seviye">Seviye</button></div>
   <div class="al"><input type="text" id="ad" maxlength="24" aria-label="Dükkânının adı" placeholder="Dükkânının adı" autocomplete="off"><label class="yk">Logo yükle<input type="file" id="logo" accept="image/*"></label></div>
   <div class="sr" id="renkler" role="group" aria-label="Kart rengi"></div>
   <div class="sr" id="ikonlar" role="group" aria-label="Damga simgesi"></div>
-  <div class="sr"><div class="sy"><button id="az" aria-label="Damga sayısını azalt">−</button><output id="hs"></output><button id="cok" aria-label="Damga sayısını artır">+</button></div><input type="text" class="hd" id="hd" maxlength="16" aria-label="Hediye" placeholder="Hediye"></div>
-  <p class="not">Bu bir demo, kart gerçek cüzdana eklenmez.</p></div>
+  <div class="sr" id="ks1"><div class="sy"><button id="az" aria-label="Damga sayısını azalt">−</button><output id="hs"></output><button id="cok" aria-label="Damga sayısını artır">+</button></div><input type="text" class="hd" id="hd" maxlength="16" aria-label="Hediye" placeholder="Hediye"></div>
+  <p class="not" id="kural"></p><p class="not">Bu bir demo, kart gerçek cüzdana eklenmez.</p></div>
  <div data-p="panel"><h2>Kim geldi, kim kazandı</h2>
-  <div class="sayi"><div><b id="p1">0</b>damga</div><div><b id="p2">0</b>hediye</div><div><b id="p3">0</b>bildirim</div></div>
+  <div class="sayi"><div><b id="p1">0</b>okutma</div><div><b id="p2">0</b>hediye</div><div><b id="p3">0</b>bildirim</div></div>
   <ul class="lst" id="lst"></ul></div>
  <div data-p="musteri"><h2>Müşterin ne görecek?</h2><a class="bg" id="mac">Müşteri ekranını aç</a><button class="ik" id="kkod">Karekodu göster</button><p class="not mb">Karekodu kendi telefonunla okut, kartı elinde gör.</p></div>
 </div>
 <div class="kol sag">
  <div data-p="kasa"><h2>Kasada kartı okut</h2>
-  <div class="ks"><div class="sg" role="group" aria-label="Şube"><button data-sb="Merkez" aria-pressed="true">Merkez</button><button data-sb="2. şube" aria-pressed="false">2. şube</button></div>
+  <label class="tt" id="tt" hidden>Hesap tutarı (TL)<input type="text" inputmode="numeric" id="tutar" value="250" maxlength="6"></label><div class="ks"><div class="sg" role="group" aria-label="Şube"><button data-sb="Merkez" aria-pressed="true">Merkez</button><button data-sb="2. şube" aria-pressed="false">2. şube</button></div>
   <button class="bg" id="okut">Kartı okut, damga ver</button></div>
   <p class="not" id="kasanot"></p></div>
  <div data-p="bildirim"><h2>Müşterilerine yaz</h2>
@@ -113,30 +120,34 @@ a.bg{text-decoration:none}
   <div class="uz"><span>Müşterinin uzaklığı</span><output id="mt"></output></div>
   <input type="range" id="uzak" min="0" max="500" value="0" step="10" aria-label="Müşteriyi dükkâna yaklaştır">
   <p class="not">Müşterinin konumunu sen görmezsin. Kartı kendi telefonu gösterir. Bu görünüm iPhone içindir.</p></div>
+ <div data-p="oto"><h2>Kendiliğinden giden mesajlar</h2><div class="ot"><button class="an" role="switch" aria-checked="true" data-oto="dogum"><i></i><span>Doğum günü hediyesi</span></button><button class="dn1" data-dene="dogum">Dene</button></div><div class="ot"><button class="an" role="switch" aria-checked="true" data-oto="ozledik"><i></i><span>30 gün gelmeyene yaz</span></button><button class="dn1" data-dene="ozledik">Dene</button></div></div>
+ <div data-p="davet"><h2>Arkadaşını getir</h2><button class="bg" id="davet">Arkadaşı kartını aldı</button><p class="not" id="davetnot"></p></div>
 </div></section>
 </div>
 <div class="duyuru" id="duyuru" role="status" hidden></div>
-<script src="qrcode.js"></script><script src="ortak.js?v=2"></script>
+<script src="qrcode.js"></script><script src="ortak.js?v=3"></script>
 <script>
-const TB={tasarla:['Kartım',sv('<rect x="12" y="22" width="76" height="56" rx="12"/><path d="M12 44h76"/>')],kasa:['Kasa',sv('<path d="M14 32V14h18M68 14h18v18M86 68v18H68M32 86H14V68M30 50h40"/>')],bildirim:['Bildirim',sv('<path d="M20 70h60c-8-8-9-15-9-28a21 21 0 0 0-42 0c0 13-1 20-9 28zM42 86h16"/>')],yakin:['Yakında',sv('<path d="M50 90C28 64 20 54 20 40a30 30 0 0 1 60 0c0 14-8 24-30 50z"/><circle cx="50" cy="40" r="9"/>')],panel:['Takip',sv('<path d="M16 86V54M39 86V32M62 86V62M85 86V16"/>')],musteri:['Müşteri',sv('<rect x="27" y="10" width="46" height="80" rx="11"/><path d="M45 78h10"/>')]};
+const TB={tasarla:['Kartım',sv('<rect x="12" y="22" width="76" height="56" rx="12"/><path d="M12 44h76"/>')],kasa:['Kasa',sv('<path d="M14 32V14h18M68 14h18v18M86 68v18H68M32 86H14V68M30 50h40"/>')],bildirim:['Bildirim',sv('<path d="M20 70h60c-8-8-9-15-9-28a21 21 0 0 0-42 0c0 13-1 20-9 28zM42 86h16"/>')],yakin:['Yakında',sv('<path d="M50 90C28 64 20 54 20 40a30 30 0 0 1 60 0c0 14-8 24-30 50z"/><circle cx="50" cy="40" r="9"/>')],oto:['Otomatik',sv('<path d="M16 44h68v42H16zM10 28h80v16H10zM50 28v58M50 28c-26 0-22-20-10-18 8 2 10 18 10 18s2-16 10-18c12-2 16 18-10 18"/>')],davet:['Davet',sv('<circle cx="38" cy="34" r="15"/><path d="M12 84c0-18 10-27 26-27s26 9 26 27M78 30v26M65 43h26"/>')],panel:['Takip',sv('<path d="M16 86V54M39 86V32M62 86V62M85 86V16"/>')],musteri:['Müşteri',sv('<rect x="27" y="10" width="46" height="80" rx="11"/><path d="M45 78h10"/>')]};
 let hediyeElle=!!q.get('hediye'),msjElle=false,qt;const kartaGit=()=>goster('kart');
 function qrCiz(){clearTimeout(qt);qt=setTimeout(()=>{qrKoy($('.kart .qr'),kok()+'musteri.html');qrKoy($('#qr2'),link('musteri.html'))},120);$('#mac').href=link('musteri.html')}
 function ciz(yeni){renk();$$('[data-ad]').forEach(e=>e.textContent=C.ad);$$('[data-hd]').forEach(e=>e.textContent=C.hediye);logoKoy();damgalar(yeni);qrCiz();
- $('#hs').textContent=C.hedef+' damga';$$('.rk[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r.toLowerCase()===C.renk.toLowerCase()));$$('.ic').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===C.ikon));
+ $$('.rk[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r.toLowerCase()===C.renk.toLowerCase()));$$('.ic').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i===C.ikon));
  $('#wa').href='https://wa.me/905352570288?text='+encodeURIComponent(`Merhaba, ${C.ad==='Senin Kafen'?'dükkânım':C.ad} için dijital kart istiyorum.`);
  try{history.replaceState(null,'',link())}catch(e){} kasa()}
-function kasa(){const t=S.damga>=C.hedef;$('#okut').textContent=t?'Hediyeyi ver':'Kartı okut, damga ver';
- $('#kasanot').textContent=t?`${C.hedef} damga doldu. Müşterin ${C.hediye} kazandı.`:`Kasiyer kendi telefonunun kamerasıyla okutur. Hediyeye ${C.hedef-S.damga} damga kaldı.`}
+function kasa(){const t=dolu();$('#okut').textContent=t?'Hediyeyi ver':{damga:'Kartı okut, damga ver',puan:'Kartı okut, puan ver',seviye:'Kartı okut'}[C.tip];$('#tt').hidden=C.tip!=='puan'||t;
+ $('#kasanot').textContent=t?`Müşterin ${C.hediye} kazandı.`:C.tip==='puan'?`Her 10 TL 1 puan. ${kalan()}`:`Kasiyer kendi telefonunun kamerasıyla okutur. ${kalan()}`;
+ $$('[data-tip]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tip===C.tip));$('#ks1').hidden=C.tip==='seviye';$('#kural').hidden=C.tip!=='seviye';$('#kural').textContent='Bronz %5 indirim. 5 ziyarette Gümüş %10, 10 ziyarette Altın %15.';$('#hs').textContent=C.tip==='puan'?C.puan+' puan':C.hedef+' damga';
+ $('#davetnot').textContent=`Müşterin kartını paylaşır, arkadaşı kart alınca ikisi de ${birim()} kazanır.`}
 const V=['kilit','kart','katil'];let bak='kart';
 function goster(v){bak=v;V.forEach(x=>$('#v-'+x).classList.toggle('kapali',x!==v&&x!=='kilit'))}
 function olay(a,b){S.olay.unshift([a,b]);panel()}
 function panel(){$('#p1').textContent=S.top;$('#p2').textContent=S.hed;$('#p3').textContent=S.bil;const u=$('#lst');u.innerHTML='';
  const e=(a,b,c)=>{const l=document.createElement('li'),s=document.createElement('span'),k=document.createElement('b');s.textContent=a;k.textContent=b;l.append(s,k);if(c)l.className='orn';u.append(l)};
- S.olay.slice(0,8).forEach(o=>e(o[0],o[1]));[['Ayşe (örnek)','4 damga, Merkez'],['Mert (örnek)','Hediye kazandı'],['Zeynep (örnek)','Yeni kart, 2. şube']].forEach(o=>e(o[0],o[1],1))}
+ S.olay.slice(0,8).forEach(o=>e(o[0],o[1]));[['Ayşe (örnek)',{damga:'4 damga, Merkez',puan:'80 puan, Merkez',seviye:'Gümüş, Merkez'}[C.tip]],['Mert (örnek)',C.tip==='seviye'?'Altın oldu':'Hediye kazandı'],['Zeynep (örnek)','Yeni kart, 2. şube']].forEach(o=>e(o[0],o[1],1))}
 function yakin(){const m=+$('#uzak').max-+$('#uzak').value;$('#mt').textContent=m<=0?'Kapıda':m+' m';$('#nokta').setAttribute('transform',`translate(${330-m*.6-0} 0)`);const i=m<=100;
  if(i&&!S.yakin){bosKilit('');$('#bl').innerHTML='';bildir('Yakınımızdasın. Uğramayı unutma!');navigator.vibrate?.(60)}else if(!i&&(S.yakin||false))bosKilit('Müşteri uzakta. Dükkâna yaklaştır.');S.yakin=i}
 function sekme(t){$$('[data-p]').forEach(p=>p.classList.toggle('acik',p.dataset.p===t));$$('.ray button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('#dok').scrollTop=0;
- if(t==='bildirim'){if(!$('.bn')||S.yakin)bosKilit('Göndereceğin bildirim burada görünecek.');S.yakin=null;goster('kilit')}
+ if(t==='bildirim'||t==='oto'){if(!$('.bn')||S.yakin)bosKilit(t==='oto'?'Mesajı denemek için Dene düğmesine bas.':'Göndereceğin bildirim burada görünecek.');S.yakin=null;goster('kilit')}
  else if(t==='yakin'){$('#uzak').value=0;S.yakin=true;yakin();goster('kilit')}
  else goster(t==='musteri'?'katil':'kart')}
 function boy(){const s=$('#sahne'),g=innerWidth>=900,en=g?s.clientWidth:innerWidth-2*(innerWidth<375?64:70);$('#ph').style.setProperty('--u',Math.min(en/300,(s.clientHeight-8)/620,1.3)+'px')}
@@ -145,17 +156,23 @@ RK.forEach(r=>{const b=document.createElement('button');b.className='rk';b.datas
 {const l=document.createElement('label');l.className='rk oz';l.innerHTML='<input type="color" aria-label="Kendi rengini seç">';l.firstChild.value=C.renk;l.firstChild.oninput=e=>{C.renk=e.target.value;ciz(1);goster('kart')};$('#renkler').append(l)}
 for(const[k,v]of Object.entries(IK)){const b=document.createElement('button');b.className='ic';b.dataset.i=k;b.innerHTML=v[1];b.setAttribute('aria-label',v[0]);b.onclick=()=>{C.ikon=k;if(!hediyeElle){C.hediye=v[2];$('#hd').value=v[2]}hazir();ciz();goster('kart')};$('#ikonlar').append(b)}
 function hazir(){const h=$('#hazir');h.innerHTML='';IK[C.ikon][3].forEach(m=>{const b=document.createElement('button');b.className='cp';b.textContent=m;b.onclick=()=>{$('#msj').value=m;msjElle=true};h.append(b)});if(!msjElle)$('#msj').value=IK[C.ikon][3][0]}
-for(const[k,v]of Object.entries(TB)){const b=document.createElement('button');b.dataset.t=k;b.innerHTML=v[1]+'<span>'+v[0]+'</span>';b.onclick=()=>sekme(k);$(['tasarla','kasa','bildirim'].includes(k)?'#ray1':'#ray2').append(b)}
+for(const[k,v]of Object.entries(TB)){const b=document.createElement('button');b.dataset.t=k;b.innerHTML=v[1]+'<span>'+v[0]+'</span>';b.onclick=()=>sekme(k);$(['tasarla','kasa','bildirim','oto'].includes(k)?'#ray1':'#ray2').append(b)}
 $('#ad').value=C.ad==='Senin Kafen'?'':C.ad;$('#hd').value=C.hediye;
 $('#ad').oninput=e=>{C.ad=temiz(e.target.value,24)||'Senin Kafen';ciz(1);goster('kart')};
 $('#hd').oninput=e=>{hediyeElle=true;C.hediye=temiz(e.target.value,16)||IK[C.ikon][2];ciz(1)};
 $('#msj').oninput=()=>msjElle=true;
 $('#logo').onchange=e=>{const f=e.target.files[0];if(f&&f.type.startsWith('image/')){const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const c=document.createElement('canvas'),b=160,o=Math.max(b/i.width,b/i.height);c.width=c.height=b;c.getContext('2d').drawImage(i,(b-i.width*o)/2,(b-i.height*o)/2,i.width*o,i.height*o);S.logo=c.toDataURL('image/png');URL.revokeObjectURL(u);ciz(1);goster('kart');duyur('Logon karta eklendi.')};i.onerror=()=>duyur('Bu dosya açılamadı. PNG veya JPG dene.');i.src=u}};
-$('#az').onclick=()=>{C.hedef=Math.max(4,C.hedef-1);S.damga=Math.min(S.damga,C.hedef-1);ciz()};$('#cok').onclick=()=>{C.hedef=Math.min(9,C.hedef+1);ciz()};
+const adim=y=>{if(C.tip==='puan')C.puan=Math.min(500,Math.max(50,C.puan+50*y));else{C.hedef=Math.min(9,Math.max(4,C.hedef+y));S.damga=Math.min(S.damga,C.hedef-1)}ciz();goster('kart')};$('#az').onclick=()=>adim(-1);$('#cok').onclick=()=>adim(1);
+$$('[data-tip]').forEach(b=>b.onclick=()=>{C.tip=b.dataset.tip;ciz();panel();goster('kart')});
 $('#kkod').onclick=()=>goster('katil');
 $$('[data-sb]').forEach(b=>b.onclick=()=>{S.sube=b.dataset.sb;$$('[data-sb]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-$('#okut').onclick=()=>{if(S.mesgul)return;if(S.damga>=C.hedef){goster('kart');S.damga=0;S.hed++;olay('Demo müşterisi',`${C.hediye} aldı, ${S.sube}`);damgalar(1);kasa();duyur('Hediye verildi, kart sıfırlandı.');return}
- S.mesgul=true;$('#okut').disabled=true;goster('kart');$('#v-kart').classList.add('okut');setTimeout(()=>{$('#v-kart').classList.remove('okut');S.damga++;S.top++;olay('Demo müşterisi',`${S.damga}. damga, ${S.sube}`);damgalar(1);kasa();navigator.vibrate?.(40);S.mesgul=false;$('#okut').disabled=false},720)};
+$('#okut').onclick=()=>{if(S.mesgul)return;goster('kart');if(dolu()){odul();S.hed++;olay('Demo müşterisi',`${C.hediye} aldı, ${S.sube}`);damgalar(1);kasa();duyur(C.tip==='puan'?'Hediye verildi, puanı düşüldü.':'Hediye verildi, kart sıfırlandı.');return}
+ let p=0;if(C.tip==='puan'){p=Math.floor((parseInt($('#tutar').value.replace(/\D/g,''))||0)/10);if(p<1){duyur('Hesap tutarını yaz, en az 10 TL.');$('#tutar').focus();return}}
+ S.mesgul=true;$('#okut').disabled=true;$('#v-kart').classList.add('okut');setTimeout(()=>{$('#v-kart').classList.remove('okut');const o=isle(p);S.top++;olay('Demo müşterisi',`${o.m}, ${S.sube}`);damgalar(1);kasa();navigator.vibrate?.(40);S.mesgul=false;$('#okut').disabled=false;if(o.atla){olay('Demo müşterisi',o.atla[0]+' oldu');duyur(`Müşterin ${o.atla[0]} oldu, indirimi %${o.atla[2]}.`)}},720)};
+const gonderil=(m,ad)=>{if(S.yakin)$('#bl').innerHTML='';S.yakin=null;goster('kilit');bildir(m);S.bil++;olay(ad,m.length>22?m.slice(0,21)+'…':m);navigator.vibrate?.(60)};
+$$('[data-oto]').forEach(b=>b.onclick=()=>{const a=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',a);$(`[data-dene=${b.dataset.oto}]`).disabled=!a});
+$$('[data-dene]').forEach(b=>b.onclick=()=>gonderil(MS[b.dataset.dene](),b.dataset.dene==='dogum'?'Doğum günü':'Seni özledik'));
+$('#davet').onclick=()=>{if(dolu()){duyur('Kart dolu, önce kasada hediyeyi ver.');return}const o=isle(10);damgalar(1);kasa();gonderil(`Arkadaşın kartını aldı. İkiniz de ${birim()} kazandınız.`,'Davet');if(o.atla)duyur(`Müşterin ${o.atla[0]} oldu.`)};
 $('#gonder').onclick=()=>{const m=temiz($('#msj').value,80);if(!m){duyur('Önce bir mesaj yaz.');$('#msj').focus();return}goster('kilit');bildir(m);S.bil++;olay('Bildirim',m.length>22?m.slice(0,21)+'…':m);navigator.vibrate?.(60)};
 $('#uzak').oninput=()=>{goster('kilit');yakin()};
 $('#pay').onclick=async()=>{const l=link();try{await navigator.clipboard.writeText(l);duyur('Link kopyalandı. Açan kişi bu dükkânın kartını görür.')}catch(e){prompt('Linki kopyala:',l)}};

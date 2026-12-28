@@ -52,3 +52,19 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 .katil button{background:var(--petrol);color:#fff;border-radius:calc(var(--u)*22);padding:calc(var(--u)*11) calc(var(--u)*24);font-size:calc(var(--u)*15);font-weight:700}
 .duyuru{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--nane);color:var(--petrol);font-weight:700;padding:12px 18px;border-radius:14px;z-index:20;max-width:90vw;text-align:center;font-size:15px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.dm{min-height:calc(var(--u)*142);align-content:center;transition:background .4s,color .4s}
+.pn{width:100%;text-align:center;color:var(--kd);font-weight:700;font-size:calc(var(--u)*13);padding:0 calc(var(--u)*6)}
+.pn b{display:block;font-size:calc(var(--u)*54);line-height:1;font-weight:800;letter-spacing:-.05em}
+.cb{height:calc(var(--u)*12);border-radius:calc(var(--u)*6);background:color-mix(in srgb,var(--kd) 20%,transparent);overflow:hidden;margin:calc(var(--u)*9) 0 calc(var(--u)*7)}
+.cb i{display:block;height:100%;border-radius:calc(var(--u)*6);background:var(--kd);width:0;transition:width .5s cubic-bezier(.2,.9,.25,1)}
+.dm.dolu .cb i{background:var(--mercan)}
+.sv{width:100%;padding:0 calc(var(--u)*4);color:#17242a;font-weight:700;font-size:calc(var(--u)*12.5);text-align:center}
+.md{display:flex;justify-content:space-between;gap:calc(var(--u)*6)}
+.md div{flex:1;opacity:.5;transition:opacity .3s}
+.md div.on{opacity:1}
+.md i{display:block;width:calc(var(--u)*46);height:calc(var(--u)*46);border-radius:50%;margin:0 auto calc(var(--u)*4);border:calc(var(--u)*4) solid rgba(255,255,255,.75);transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.md .on.simdi i{transform:scale(1.18)}
+.md div:nth-child(1) i{background:#B26A35}.md div:nth-child(2) i{background:#8D9BA3}.md div:nth-child(3) i{background:#D9A514}
+.sv .cb{background:rgba(23,36,42,.2)}.sv .cb i{background:#17242a}
+.dm.l0{background:#EBC9A8}.dm.l1{background:#D9E0E4}.dm.l2{background:#F6DB82}
