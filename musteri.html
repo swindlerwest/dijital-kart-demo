@@ -8,7 +8,7 @@
 <title>Müşteri ekranı | Fİ-UP dijital kart demosu</title>
 <meta name="description" content="Müşterinin telefonunda dijital kart böyle görünür.">
 <link rel="icon" href="ikon.png"><link rel="apple-touch-icon" href="ikon.png">
-<link rel="stylesheet" href="ortak.css?v=3">
+<link rel="stylesheet" href="ortak.css?v=4">
 <style>.app{height:100dvh;position:relative;background:var(--petrol)}
 .ph{width:100%;height:100%;margin:0;border-radius:0;padding:0;box-shadow:none;background:var(--sis)}
 .ek{border-radius:0;height:100%}.ada{display:none}
@@ -30,7 +30,7 @@
 .gr{position:absolute;left:calc(var(--u)*11);top:calc(var(--u)*14);height:calc(var(--u)*34);padding:0 calc(var(--u)*14);border-radius:calc(var(--u)*17);background:#fff;font-size:calc(var(--u)*14);font-weight:700;opacity:0;visibility:hidden;transition:opacity .3s;z-index:4}
 .cz.acik .gr{opacity:1;visibility:visible}
 .bz{position:absolute;left:calc(var(--u)*20);right:calc(var(--u)*20);font-size:calc(var(--u)*13);line-height:1.35;opacity:0;transition:opacity .3s}
-.bz{visibility:hidden}.bz button{margin-top:calc(var(--u)*7);min-height:calc(var(--u)*34);padding:0 calc(var(--u)*16);border-radius:calc(var(--u)*17);background:var(--petrol);color:#fff;font-size:calc(var(--u)*14);font-weight:700}.dvt{font-weight:800;color:#C2330F}
+.bz{visibility:hidden}.bz a{display:inline-flex;align-items:center;text-decoration:none;margin-left:calc(var(--u)*7)}.bz button,.bz a{margin-top:calc(var(--u)*7);min-height:calc(var(--u)*34);padding:0 calc(var(--u)*16);border-radius:calc(var(--u)*17);background:var(--petrol);color:#fff;font-size:calc(var(--u)*14);font-weight:700}.dvt{font-weight:800;color:#C2330F}
 .cz.acik .bz{visibility:visible;opacity:1;transition-delay:.25s}
 .katil{padding-top:calc(var(--u)*46);z-index:6}.katil .on{width:calc(var(--u)*200);margin:calc(var(--u)*22) auto calc(var(--u)*20);border-radius:calc(var(--u)*19);overflow:hidden;background:var(--k);color:var(--kt);text-align:left;box-shadow:0 calc(var(--u)*14) calc(var(--u)*34) rgba(5,38,47,.28);transform:rotate(-3deg)}
 .katil h2{font-size:calc(var(--u)*29)}.katil p{font-size:calc(var(--u)*14)}
@@ -71,13 +71,13 @@
   <section class="v kilit" id="v-kilit"><time>Cumartesi</time><div class="st">14:20</div><div class="bl" id="bl"></div></section>
   <section class="v cz kapali" id="v-kart" style="background:var(--sis)"><div class="vb">Cüzdan</div><div class="dg"><span>Banka kartım</span><small>örnek</small></div><div class="dg"><span>Ulaşım kartım</span><small>örnek</small></div><div class="kart"><div class="kb"><div class="lg" data-lg></div><b data-ad></b></div><div class="dm" id="dm"></div>
    <div class="ka"><div><span>Damga</span><strong id="say"></strong></div><div><span>Hediye</span><strong data-hd></strong></div></div>
-   <div class="qr" data-qr></div></div><button class="gr" id="geri">Tüm kartlar</button><div class="bz" id="bz"><p id="bzy"></p><button id="dav">Arkadaşını davet et</button></div></section>
+   <div class="qr" data-qr></div></div><button class="gr" id="geri">Tüm kartlar</button><div class="bz" id="bz"><p id="bzy"></p><button id="dav">Arkadaşını davet et</button><a id="yol" target="_blank" rel="noopener" hidden>Yol tarifi</a></div></section>
   <section class="v katil" id="v-katil"><h2><span data-ad></span> kartın hazır</h2><div class="on"><div class="kb"><div class="lg" data-lg></div><b data-ad></b></div><div class="sq" id="sq"></div><div class="al2" id="al2"></div></div><p>Uygulama indirmene gerek yok.<br>Bu bir demo, kart gerçek cüzdana eklenmez.</p><p id="dvt" class="dvt"></p><button id="ekle" style="margin-top:14px">Cüzdana ekle</button></section>
 </div></div></main>
 <img class="robot" src="fiup-robot.webp" alt="" width="564" height="735">
 </div>
 <div class="duyuru" id="duyuru" role="status" hidden></div>
-<script src="qrcode.js"></script><script src="ortak.js?v=3"></script>
+<script src="qrcode.js"></script><script src="ortak.js?v=4"></script>
 <script>
 const davetli=q.get('davet')==='1';S.damga=davetli?1:0;S.puan=davetli?10:0;S.ziyaret=davetli?1:0;logoAl();
 const cz=$('#v-kart'),V=['kilit','kart','katil'];
@@ -96,6 +96,7 @@ $('#geri').onclick=()=>ac(false);
 $('#dal').onclick=()=>{if(S.mesgul)return;kartaGit();if(dolu()){odul();damgalar(1);yaz();duyur('Hediyen verildi, afiyet olsun.');return}
  S.mesgul=true;$('#dal').disabled=true;setTimeout(()=>cz.classList.add('okut'),350);setTimeout(()=>{cz.classList.remove('okut');const o=isle(25);damgalar(1);yaz();navigator.vibrate?.(40);S.mesgul=false;$('#dal').disabled=false;if(o.atla)duyur(`${o.atla[0]} oldun, indirimin %${o.atla[2]}.`);else if(dolu())duyur(`${C.hediye} kazandın!`)},1080)};
 $('#dav').onclick=async e=>{e.stopPropagation();const l=link('musteri.html'),u=l+(l.includes('#')?'&':'#')+'davet=1';try{if(navigator.share)await navigator.share({title:C.ad+' kartı',text:`${C.ad} kartını al, ikimiz de ${birim()} kazanalım.`,url:u});else{await navigator.clipboard.writeText(u);duyur('Davet linki kopyalandı, arkadaşına gönder.')}}catch(x){if(x.name!=='AbortError')prompt('Davet linki:',u)}};
+if(C.yer){$('#yol').href='https://www.google.com/maps/dir/?api=1&destination='+C.yer.join(',');$('#yol').hidden=false}
 let mi=0;function kilitle(m){goster('kilit');$('#bl').innerHTML='';setTimeout(()=>{bildir(m);navigator.vibrate?.(60)},450)}
 $('#dbi').onclick=()=>kilitle([IK[C.ikon][3][0],MS.dogum(),MS.ozledik()][mi++%3]);$('#dya').onclick=()=>kilitle('Yakınımızdasın. Uğramayı unutma!');
 function boy(){const g=innerWidth>=900,alt=$('#alt').hidden?0:$('#alt').offsetHeight;const u=g?Math.min(1.2,(innerHeight-56)/620):Math.min(innerWidth/300,(innerHeight-alt)/(alt?525:430),1.55);document.documentElement.style.setProperty('--u',u+'px');$('#ph').style.setProperty('--u',u+'px');$('#bz').style.top=(g?84:56)*u+$('.kart').offsetHeight+10*u+'px'}

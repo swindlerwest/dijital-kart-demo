@@ -13,7 +13,8 @@ const q=new URLSearchParams(location.hash.slice(1));
 const temiz=(s,n)=>(s||'').replace(/\s+/g,' ').trim().slice(0,n);
 const C={ad:temiz(q.get('ad'),24)||'Senin Kafen',renk:/^#?[0-9a-f]{6}$/i.test(q.get('renk')||'')?'#'+q.get('renk').replace('#',''):RK[0],ikon:Object.hasOwn(IK,q.get('ikon')||'')?q.get('ikon'):'kahve',hedef:Math.min(9,Math.max(4,parseInt(q.get('hedef'))||5)),hediye:temiz(q.get('hediye'),16)};
 if(!C.hediye)C.hediye=IK[C.ikon][2];
-C.tip=['puan','seviye'].includes(q.get('tip'))?q.get('tip'):'damga';C.puan=Math.min(500,Math.max(50,Math.round((parseInt(q.get('puan'))||100)/50)*50));
+C.tip=['puan','seviye'].includes(q.get('tip'))?q.get('tip'):'damga';{const y=(q.get('yer')||'').split(',').map(Number);C.yer=y.length===2&&y.every(Number.isFinite)&&Math.abs(y[0])<85&&Math.abs(y[1])<=180?y:null}
+C.puan=Math.min(500,Math.max(50,Math.round((parseInt(q.get('puan'))||100)/50)*50));
 const S={puan:60,ziyaret:3,damga:3,sube:'Merkez',top:0,hed:0,bil:0,olay:[],logo:null,mesgul:false};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=a=>'#'+a.map(x=>Math.round(x).toString(16).padStart(2,'0')).join('');
 const kar=(a,b,o)=>hex(rgb(a).map((x,i)=>x+(rgb(b)[i]-x)*o));
@@ -22,7 +23,7 @@ function renk(){const r=document.documentElement.style,acik=lum(C.renk)>.36,koyu
  r.setProperty('--k',C.renk);r.setProperty('--kt',acik?'#10181a':'#ffffff');r.setProperty('--ks',st);r.setProperty('--kd',koyu);r.setProperty('--kdt',st)}
 
 const kok=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
-const link=(sayfa='')=>{const p=new URLSearchParams();if(C.ad!=='Senin Kafen')p.set('ad',C.ad);if(C.renk.toLowerCase()!==RK[0].toLowerCase())p.set('renk',C.renk.slice(1));if(C.tip!=='damga')p.set('tip',C.tip);if(C.puan!==100)p.set('puan',C.puan);if(C.ikon!=='kahve')p.set('ikon',C.ikon);if(C.hedef!==5)p.set('hedef',C.hedef);if(C.hediye!==IK[C.ikon][2])p.set('hediye',C.hediye);const t=p.toString();return kok()+sayfa+(t?'#'+t:'')};
+const link=(sayfa='')=>{const p=new URLSearchParams();if(C.ad!=='Senin Kafen')p.set('ad',C.ad);if(C.renk.toLowerCase()!==RK[0].toLowerCase())p.set('renk',C.renk.slice(1));if(C.tip!=='damga')p.set('tip',C.tip);if(C.puan!==100)p.set('puan',C.puan);if(C.yer)p.set('yer',C.yer.map(x=>x.toFixed(5)).join(','));if(C.ikon!=='kahve')p.set('ikon',C.ikon);if(C.hedef!==5)p.set('hedef',C.hedef);if(C.hediye!==IK[C.ikon][2])p.set('hediye',C.hediye);const t=p.toString();return kok()+sayfa+(t?'#'+t:'')};
 function logoKoy(){$$('[data-lg]').forEach(e=>{e.innerHTML='';if(S.logo){const i=new Image();i.src=S.logo;i.alt='';e.append(i)}else e.innerHTML=IK[C.ikon][1]})}
 const SV=[['Bronz',0,5],['Gümüş',5,10],['Altın',10,15]];
 const seviye=()=>S.ziyaret>=SV[2][1]?2:S.ziyaret>=SV[1][1]?1:0;
